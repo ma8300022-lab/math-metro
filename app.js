@@ -12,11 +12,12 @@ const MARK=`<svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><circle cx=
 const brand=`${MARK}<span><b>Mr. Mustafa Ahmed</b><small>Math Tutor</small></span>`;
 const next=()=>ALL.find(l=>!stars(l.id))||ALL[0];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const gameBand=t=>`<section class="game"><div class="wrap"><div><h2>${t}</h2><p>Falcon Math Quest uses the same lessons. Fly the falcon, answer questions and beat the guardian of each land.</p><a class="btn" href="${GAME}">Play the game</a></div>
+const ARR=`<svg class="arr" viewBox="0 0 84 40" aria-hidden="true"><path d="M8 6l16 14L8 34"/><path d="M34 6l16 14-16 14"/><path d="M60 6l16 14-16 14"/></svg>`;
+const gameBand=(t,p)=>`<section class="game"><div class="wrap"><div><h2>${t}</h2><p>${p}</p><div class="go">${ARR}<a class="btn" href="${GAME}">Play Falcon Math Quest</a></div></div>
 <svg viewBox="0 0 420 250" aria-hidden="true"><circle cx="325" cy="72" r="46" fill="#ffd44a"/><path d="M0 205Q90 140 190 190T420 160V250H0z" fill="#8c1509"/><path d="M0 226Q130 182 250 222T420 206V250H0z" fill="#6d0d04"/><path d="M196 112C150 96 118 58 104 14c44 14 88 34 118 74z" fill="#5b2c12"/><path d="M196 112c-26-9-48-27-64-50 34 6 66 16 88 34z" fill="#8a4a1f"/><path d="M92 150c44-40 104-58 168-50 26 3 40 16 40 32 0 20-22 32-52 32-58 0-96-22-156-14z" fill="#a85c28"/><path d="M150 143c40 12 78 22 106 19 24-3 40-13 43-26-40 12-92 14-149 7z" fill="#fff1dc"/><path d="M92 150l-46 8 38 12-22 14 76-20z" fill="#5b2c12"/><path d="M298 126l30 8-9 14-20-6z" fill="#ffc52e"/><circle cx="280" cy="123" r="6" fill="#1a0b05"/><path d="M268 111q14-6 25 2" stroke="#5b2c12" stroke-width="4" fill="none"/></svg></div></section>`;
 const foot=`<footer><div class="wrap"><a class="brand" href="#home">${brand}</a><p>Math Metro is made by Mr. Mustafa Ahmed, Math Tutor.</p></div></footer>`;
 const top=x=>`<header><div class="wrap"><a class="brand" href="#home" aria-label="Mr. Mustafa Ahmed, Math Tutor. Home">${brand}</a>${x}</div></header>`;
-const play=`<a class="play-l" href="${GAME}">Falcon game</a>`;
+const play=`<a class="play-l" href="${GAME}"><span>Practice more</span>${ARR}<b>Falcon game</b></a>`;
 
 /* ---- home ---- */
 const PATHS=['M44 60H470L690 280','M44 140H120L170 190H580L690 300','M44 320H150L190 280H600L640 320H690','M44 430H270L360 340H690','M44 520H530L690 360'];
@@ -26,10 +27,11 @@ const home=()=>{const n=next(),done=ALL.filter(l=>stars(l.id)).length,tot=ALL.re
  <a class="btn" href="#${slug(n.id)}">${done===ALL.length?'Ride again':done?'Continue':'Start the ride'}: ${n.name}</a>
  <div class="prog"><div role="progressbar" aria-label="Stations stamped" aria-valuemin="0" aria-valuemax="${ALL.length}" aria-valuenow="${done}"><i style="width:${done/ALL.length*100}%"></i></div><p>${done} of ${ALL.length} stations stamped</p></div></div>
  <svg id="net" viewBox="0 0 740 560" aria-hidden="true"></svg></div></section>
+ ${gameBand('Practice more with the Falcon game','438 questions from the same lessons. Fly the falcon, collect gems and beat the guardian of each land.')}
  ${LINES.map((l,i)=>{const d=l.ls.filter(x=>stars(x.id)).length;return `<section class="line" style="${col(l)}"><div class="lh"><div class="wrap"><h2>${l.name}</h2><p>${l.say}</p><span>${d===l.ls.length?'Line complete!':`${d} of ${l.ls.length} stamped`}</span></div></div>
  <ol class="wrap">${l.ls.map(x=>`<li class="${stars(x.id)?'done':''} ${x.id===n.id?'next':''}"><a href="#${slug(x.id)}"><span class="dot">${x.id}</span><b>${x.name}</b>${stars(x.id)?starRow(stars(x.id)):`<small>${x.id===n.id?'Next stop':LABS[x.lab].t}</small>`}</a></li>`).join('')}</ol></section>`}).join('')}
- ${gameBand('Finished studying? Go and play.')}</main>${foot}`;
- const net=$('#net');net.innerHTML=PATHS.map((d,i)=>`<path class="tr" d="${d}" stroke="${LINES[i].c}"/>`).join('')+`<rect class="hub" x="664" y="256" width="52" height="128" rx="26"/><text class="hubt" x="690" y="326" text-anchor="middle">Play</text>`+LINES.map((l,i)=>`<text class="lt" x="30" y="${[24,104,284,394,484][i]}">${l.name}</text>`).join('');
+ ${gameBand('Finished studying? Now practice more.','Every question you answer in the game makes the next quiz easier.')}</main>${foot}`;
+ const net=$('#net');net.innerHTML=PATHS.map((d,i)=>`<path class="tr" d="${d}" stroke="${LINES[i].c}"/>`).join('')+`<a href="${GAME}" tabindex="-1"><rect class="hub" x="660" y="256" width="60" height="128" rx="30"/><text class="hubt" x="690" y="326" text-anchor="middle">Play</text></a>`+LINES.map((l,i)=>`<text class="lt" x="30" y="${[24,104,284,394,484][i]}">${l.name}</text>`).join('');
  const pos=LINES.map((l,i)=>{const p=net.querySelectorAll('.tr')[i],L=p.getTotalLength(),m=l.ls.length,a=20,b=L*[.66,.74,.78,.8,.72][i];return l.ls.map((x,j)=>{const q=p.getPointAtLength(a+(b-a)*j/(m-1));return[x,q.x,q.y]})});
  net.insertAdjacentHTML('beforeend',pos.flat().map(([x,a,b])=>`<g class="stn ${stars(x.id)?'done':''} ${x.id===n.id?'next':''}">${x.id===n.id?`<circle class="ring" cx="${a}" cy="${b}" r="27"/>`:''}<circle cx="${a}" cy="${b}" r="19"/><text x="${a}" y="${b+5}" text-anchor="middle" ${x.id.length>3?'style="font-size:12px"':''}>${x.id}</text></g>`).join(''));
  document.title='Math Metro'};
@@ -59,13 +61,13 @@ let cur;
 const lesson=l=>{cur=l;const i=ALL.findIndex(x=>x.id===l.id),L=LABS[l.lab],nxt=ALL[i+1],prv=ALL[i-1];document.title=l.name+' | Math Metro';
  app.innerHTML=top(`<span class="hr">${play}<a class="all" href="#home">All stations</a></span>`)+`<main class="les" style="${col(l.line)}">
  <section class="lt-h"><div class="wrap"><p>${l.line.name}, station ${l.id}</p><h1 tabindex="-1">${l.name}</h1><p class="hook">${tx(l.hook)}</p>${stars(l.id)?starRow(stars(l.id)):''}</div>
- <nav class="wrap" aria-label="Lesson steps">${[['play','Try it'],['trick','The trick'],['solved','Watch it solved'],['trap','Spot the trap'],['quiz','Quiz']].map(([a,b])=>`<button data-to="${a}">${b}</button>`).join('')}</nav></section>
+ <nav class="wrap" aria-label="Lesson steps">${[['play','Try it'],['trick','The trick'],['solved','Watch it solved'],['trap','Spot the trap'],['quiz','Quiz']].map(([a,b])=>`<button data-to="${a}">${b}</button>`).join('')}<a href="${GAME}">Practice more: Falcon game</a></nav></section>
  <div class="wrap two"><section id="play" class="play"><h2>${L.t}</h2><p>${L.say}</p><div id="lab"></div><p class="wm">Mr. Mustafa Ahmed, Math Tutor</p></section>
  <section id="trick" class="trick"><h2>The trick</h2><p class="rule">${tx(l.rule)}</p><ul>${l.pts.map(p=>`<li>${tx(p)}</li>`).join('')}</ul></section></div>
  <section id="solved" class="solved"><div class="wrap"><h2>Watch it solved</h2><p>Think of the next step yourself, then tap to check.</p><div class="exs">${l.ex.map(([q,st],k)=>`<article><h3>${tx(q)}</h3><ol>${st.map((t,j)=>`<li ${j?'hidden':''}>${tx(t)}</li>`).join('')}</ol><button class="btn alt" data-ex="${k}">Show next step</button></article>`).join('')}</div></div></section>
  <section id="trap" class="trap"><div class="wrap"><h2>Spot the trap</h2><p class="tq">${tx(l.trap[0])}</p><div class="pair">${(i%2?[2,1]:[1,2]).map(k=>`<button data-trap="${k}">${tx(l.trap[k])}</button>`).join('')}</div><p id="trapw" role="status"></p></div></section>
  <section id="quiz" class="quiz"><div class="wrap" id="qbox"></div></section>
- ${gameBand('Now use it in the game.')}
+ ${gameBand('Got the idea? Practice more.','Play Falcon Math Quest to use this lesson again. Hints and worked steps are there when you need them.')}
  <nav class="wrap pn" aria-label="Other stations">${prv?`<a href="#${slug(prv.id)}"><small>Previous station</small><b>${prv.name}</b></a>`:'<span></span>'}${nxt?`<a href="#${slug(nxt.id)}"><small>Next station</small><b>${nxt.name}</b></a>`:`<a href="#home"><small>End of the line</small><b>All stations</b></a>`}</nav></main>${foot}`;
  lab($('#lab'),L);quiz()};
 
@@ -76,9 +78,10 @@ const quiz=foc=>{const b=$('#qbox');if(S.q?.id!==cur.id||!S.q.ord){if(S.q?.id!==
  const q=S.q;
  if(!q){b.innerHTML=`<div class="ticket"><div><h2>Stamp your ticket</h2><p>6 questions. Get 4 right to stamp this station, or all 6 for three stars. You can retake it any time.</p><button class="btn" data-q="start">Start the quiz</button></div><div class="stamp ${stars(cur.id)?'on':''}"><b>${cur.id}</b><span>${stars(cur.id)?'Stamped':'Not stamped yet'}</span>${starRow(stars(cur.id))}</div></div>`;return}
  if(q.i>=6){const n=q.a.filter(Boolean).length,s=starOf(n),i=ALL.findIndex(x=>x.id===cur.id),nx=ALL[i+1],full=cur.line.ls.every(x=>stars(x.id));
-  b.innerHTML=`<div class="ticket"><div><h2 tabindex="-1">${s===3?'Perfect ride!':s?'Station stamped!':'Almost there.'}</h2><p>You got ${n} of 6 right. ${s===3?'Three stars. Nothing left to prove here.':s?'Want more stars? Ride it once more.':`You need ${PASS}. Read the trick again, then have another go. You already know ${n} of them.`}${s&&full?` You have now stamped every station on the ${cur.line.name} line!`:''}</p>
-  <div class="row">${s?`<a class="btn" href="${GAME}">Play the game</a>${nx?`<a class="btn alt" href="#${slug(nx.id)}">Next: ${nx.name}</a>`:''}<button class="btn alt" data-q="start">Try again</button>`:`<button class="btn" data-q="start">Try again</button><button class="btn alt" data-to="trick">Read the trick</button>`}</div></div>
-  <div class="stamp ${s?'on':''}"><b>${cur.id}</b><span>${s?'Stamped':'Not stamped yet'}</span>${starRow(s)}<small>Mr. Mustafa Ahmed</small></div></div>`;if(foc)$('h2',b).focus({preventScroll:true});return}
+  b.innerHTML=`<div class="ticket"><div><h2 tabindex="-1">${s===3?'Perfect ride!':s?'Station stamped!':'Almost there.'}</h2><p>You got ${n} of 6 right. ${s===3?'Three stars. Nothing left to prove here.':s?'Want more stars? Ride it once more.':`You need ${PASS}. Read the trick again, then have another go.${n?` You already know ${n} of them.`:' Every try makes it easier.'}`}${s&&full?` You have now stamped every station on the ${cur.line.name} line!`:''}</p>
+  <div class="row">${s?`${nx?`<a class="btn" href="#${slug(nx.id)}">Next: ${nx.name}</a>`:''}<button class="btn alt" data-q="start">Try again</button>`:`<button class="btn" data-q="start">Try again</button><button class="btn alt" data-to="trick">Read the trick</button>`}</div></div>
+  <div class="stamp ${s?'on':''}"><b>${cur.id}</b><span>${s?'Stamped':'Not stamped yet'}</span>${starRow(s)}<small>Mr. Mustafa Ahmed</small></div></div>
+  <a class="more" href="${GAME}"><span><b>${s?'Practice more in the Falcon game':'Practice in the Falcon game, then try again'}</b><small>438 questions, with hints and worked steps</small></span>${ARR}<em>Play</em></a>`;if(foc)$('h2',b).focus({preventScroll:true});return}
  const k=q.ord[q.i],Q=cur.qz[k],typed=typeof Q[2]==='string'&&Q.length<5,f=typed?Q[3]:Q[6],why=typed?Q[2]:Q[5],an=q.ans!=null,good=an&&q.a[q.i],show=typed?(typeof Q[1]==='number'?group(num(Q[1])):`[${Q[1].slice(1).split('/').join('//')}]`):Q[1];
  b.innerHTML=`<div class="qh"><h2>Question ${q.i+1} of 6</h2><div class="pips" aria-hidden="true">${rep(6,i=>`<i class="${i<q.a.length?(q.a[i]?'y':'n'):''}"></i>`)}</div></div>
  <div class="qq ${f?'hasf':''}"><p class="qt" tabindex="-1">${tx(Q[0])}</p>${f?fig(f):''}</div>
